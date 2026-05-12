@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Surveillance Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="brand">🔐 AI Smart Surveillance</div>
+    <div class="logout">
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- VIDEO SECTION -->
+    <div class="video-section">
+        <div class="status-bar">
+            System Status:
+            {% if alerts and "Violence" in alerts[-1].message %}
+                <span class="status danger">VIOLENCE DETECTED</span>
+            {% else %}
+                <span class="status safe">NORMAL ACTIVITY</span>
+            {% endif %}
+        </div>
+
+        <img src="{{ url_for('video_feed') }}" class="video-feed">
+    </div>
+
+    <!-- ALERTS -->
+    <div class="alerts">
+        <h2>🚨 Alerts Log</h2>
+
+        {% if alerts %}
+            {% for alert in alerts|reverse %}
+                <div class="alert-card">
+                    <strong>{{ alert.time }}</strong>
+                    <p>{{ alert.message }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-alerts">No alerts detected</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<footer>
+    © 2025 AI Smart Surveillance System
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+flask
+python-dotenv
+pydantic==2.*
+SQLAlchemy
+opencv-python
+numpy
+httpx
+# Optional providers (uncomment when used)
+# twilio
+# firebase-admin
+# boto3
+# pillow
+# marshmallow

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/snapshots/
+violence_dataset/
+weapons_dataset/
+models/slowfast_best_model.pth
+slowfast_best_model.pth
